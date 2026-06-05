@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Willa Zhou — Brand Marketing Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0B0B0B;
+      --paper: #F4F1EA;
+      --accent: #E10600;
+      --muted: #CCC6BC;
+      --border: #F4F1EA;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 1rem 0 0.5rem;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 11, 11, 0.9);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--paper);
+      border: 1px solid var(--accent);
+      padding: 0.6rem 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--paper);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(3.4rem, 6vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      max-width: 10ch;
+    }
+
+    .hero .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      max-width: 46rem;
+      font-size: 1.05rem;
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+
+    .hero p.tagline {
+      margin: 1.5rem 0 0;
+      max-width: 38rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .button,
+    .button-alt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 1rem 1.4rem;
+      border: 2px solid var(--paper);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .button {
+      background: var(--paper);
+      color: var(--bg);
+    }
+
+    .button-alt {
+      background: transparent;
+      color: var(--paper);
+    }
+
+    .button:hover,
+    .button-alt:hover {
+      transform: translateY(-3px);
+      background: var(--accent);
+      color: var(--paper);
+      border-color: var(--accent);
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .section-head .section-sub {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.8rem;
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 1.25rem;
+      max-width: 72rem;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .about-copy p {
+      max-width: 64rem;
+    }
+
+    .experience-grid,
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .experience-card,
+    .project-card {
+      background: rgba(244, 241, 234, 0.04);
+      border: 1px solid rgba(244, 241, 234, 0.15);
+      padding: 1.8rem;
+      box-shadow: 0 18px 42px var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .experience-card:hover,
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(225, 16, 0, 0.7);
+    }
+
+    .experience-card .role,
+    .project-card .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      margin-bottom: 0.95rem;
+      color: var(--accent);
+    }
+
+    .experience-card h3,
+    .project-card h3 {
+      font-family: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.03em;
+    }
+
+    .experience-card p,
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+
+    .project-card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .meta-chip {
+      border: 1px solid var(--paper);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--paper);
+      background: rgba(225, 16, 0, 0.08);
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .skill-chip {
+      border: 2px solid var(--paper);
+      color: var(--paper);
+      padding: 1rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-3px);
+      background: rgba(225, 16, 0, 0.12);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 72rem;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .contact-line strong {
+      color: var(--paper);
+      display: block;
+    }
+
+    .resume-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.3rem;
+      border: 2px solid var(--accent);
+      color: var(--paper);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      transition: transform 0.25s ease, background 0.25s ease;
+      width: fit-content;
+    }
+
+    .resume-button:hover {
+      transform: translateY(-3px);
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    .contact-note {
+      margin-top: 1rem;
+      max-width: 46rem;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--muted);
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        grid-template-columns: minmax(40%, 48%) auto;
+        align-items: center;
+      }
+
+      .hero-actions {
+        margin-top: 0;
+      }
+
+      .about-copy {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 660px) {
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 3.6rem;
+      }
+
+      .button,
+      .button-alt {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav-inner">
+        <div class="brand-tag">WILLA ZHOU</div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">Brand Marketing Portfolio</p>
+          <h1>WILLA ZHOU</h1>
+          <p class="lead">Culture-driven brand marketer turning consumer insight into campaigns, content, and brand experiences.</p>
+          <p class="tagline">Sports. Beauty. Auto. Digital commerce. Youth culture.</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View Work</a>
+            <a class="button-alt" href="https://www.linkedin.com/in/ziwei-zhou-215460350?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <h2>About</h2>
+          <span class="section-sub">Culture. Commerce. Strategy.</span>
+        </div>
+        <div class="about-copy">
+          <p>Willa earned her B.A. in Advertising, Digital Marketing Direction from Communication University of China and built her strategic voice through the M.S. Integrated Marketing Communications program at Northwestern Medill. Her experience spans Nike China, L’Oréal Paris, and Publicis Groupe, where she worked across brand strategy, social content, consumer research, e-commerce marketing, and campaign execution. She looks at culture through street dance, youth communities, and lived trends, turning observation into sharp ideas that feel authentic, fast, and rooted in real behavior.</p>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <span class="section-sub">Brands, retail, auto.</span>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <span class="role">Nike China — Brand Marketing Intern</span>
+            <h3>Air Max DN8 / Nike SB / ACG / Field General</h3>
+            <p>Supported brand marketing projects including Air Max DN8, Nike SB, ACG, and Field General. Worked across campaign localization, youth culture research, social storytelling, campus activation, and cross-functional execution. Helped support an Air Max DN8 campus activation that generated 2K+ offline engagement.</p>
+          </article>
+
+          <article class="experience-card">
+            <span class="role">L’Oréal Paris China — Tmall EMKT Intern</span>
+            <h3>Social Content and E-commerce Execution</h3>
+            <p>Supported e-commerce marketing campaigns, KOL/KOC collaboration, social content planning, livestream moments, Tmall brand events, and product performance analysis. One Weibo campaign post reached 130K+ exposure, and KOL video completion rate reached up to 40%.</p>
+          </article>
+
+          <article class="experience-card">
+            <span class="role">Publicis Groupe / Leo Burnett — Planning Intern, Audi</span>
+            <h3>Audi Communication Strategy Support</h3>
+            <p>Supported communication strategy and competitive analysis for Audi product lines including Q7, Q8, and SQ7. Worked on market research, competitor tracking, and strategic references for automotive brand communication.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <span class="section-sub">Campaign thinking in motion.</span>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="tag">Brand Strategy / Youth Culture</span>
+            <h3>Nike Air Max DN8 — From Global Concept to Local Culture</h3>
+            <div class="meta">
+              <span class="meta-chip">Brand Strategy</span>
+              <span class="meta-chip">Youth Culture</span>
+            </div>
+            <p>Translated the global “Unreal Movement” idea into local cultural context by exploring nightlife, skating, music, and city-specific youth communities. Helped shape campaign experience ideas that made the product story feel lived, not just advertised.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="tag">Social Content / E-commerce</span>
+            <h3>L’Oréal Paris — Social Content &amp; E-commerce Campaigns</h3>
+            <div class="meta">
+              <span class="meta-chip">Social Content</span>
+              <span class="meta-chip">E-commerce</span>
+            </div>
+            <p>Tracked social trends, supported KOL/KOC content planning, reviewed campaign content, and analyzed skincare category competitors to turn social and sales signals into sharper product communication.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="tag">Culture-Led Thinking</span>
+            <h3>Campus Activation</h3>
+            <div class="meta">
+              <span class="meta-chip">Activation Design</span>
+              <span class="meta-chip">Offline Engagement</span>
+            </div>
+            <p>Worked on activation concepts that bridged brand storytellling with physical moments, giving campus communities a tangible reason to connect with product launches and cultural narratives.</p>
+          </article>
+
+          <article class="project-card">
+            <span class="tag">Category Intelligence</span>
+            <h3>Competitive Insight &amp; Content Calibration</h3>
+            <div class="meta">
+              <span class="meta-chip">Competitive Analysis</span>
+              <span class="meta-chip">Content Planning</span>
+            </div>
+            <p>Gathered category signals and competitor references to shape sharper communication, making campaigns more aligned with what modern consumers expect from premium and culture-forward brands.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <span class="section-sub">Tools for brand momentum.</span>
+        </div>
+        <div class="skills-list">
+          <span class="skill-chip">Brand Strategy</span>
+          <span class="skill-chip">Consumer Insight</span>
+          <span class="skill-chip">Youth Culture Research</span>
+          <span class="skill-chip">Social Media Strategy</span>
+          <span class="skill-chip">Campaign Localization</span>
+          <span class="skill-chip">KOL / KOC Collaboration</span>
+          <span class="skill-chip">E-commerce Marketing</span>
+          <span class="skill-chip">Competitive Analysis</span>
+          <span class="skill-chip">SEM / Paid Search</span>
+          <span class="skill-chip">Content Planning</span>
+          <span class="skill-chip">Presentation Storytelling</span>
+          <span class="skill-chip">Cross-functional Collaboration</span>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <span class="section-sub">Let’s build the next drop.</span>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-line">
+            <strong>Email</strong>
+            <a href="mailto:willazzw03@gmail.com">willazzw03@gmail.com</a>
+          </div>
+          <div class="contact-line">
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/ziwei-zhou-215460350?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer">Willa's LinkedIn</a>
+          </div>
+          <a class="resume-button" href="#" aria-label="Resume download placeholder">Resume Download</a>
+          <p class="contact-note">Open to brand marketing, consumer insight, and culture-driven strategy opportunities.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
